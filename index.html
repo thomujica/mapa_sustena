@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental - Hall y Jenkins</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f5f7;
+    color: #1c1c1e;
+    padding: 16px;
+  }
+  .mindmap-title {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .mindmap-title span {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    color: #636366;
+    margin-top: 4px;
+  }
+  .node { margin-bottom: 10px; }
+  .node-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .node-header:active { transform: scale(0.98); }
+  .node-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .node-label {
+    font-size: 16px;
+    font-weight: 500;
+    flex: 1;
+  }
+  .node-chevron {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.2s ease;
+    color: #8e8e93;
+    flex-shrink: 0;
+  }
+  .node-chevron.rotated { transform: rotate(90deg); }
+  .node-children {
+    margin-left: 24px;
+    margin-top: 6px;
+    padding-left: 16px;
+    border-left: 2px solid #e5e5ea;
+    display: none;
+  }
+  .node-children.open { display: block; }
+  .child-node {
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e5ea;
+    font-size: 15px;
+    color: #3a3a3c;
+    line-height: 1.5;
+  }
+  .child-node strong { color: #1c1c1e; font-weight: 600; }
+  .root-node .node-header { background: #1c1c1e; border-color: #1c1c1e; }
+  .root-node .node-label { color: #fff; font-size: 17px; }
+  .root-node .node-icon { background: #fff; color: #1c1c1e; }
+  .stage-1 .node-icon { background: #007aff; }
+  .stage-2 .node-icon { background: #ff3b30; }
+  .stage-3 .node-icon { background: #34c759; }
+  .stage-4 .node-icon { background: #af52de; }
+  .stage-5 .node-icon { background: #8e8e93; }
+  .hint {
+    text-align: center;
+    font-size: 13px;
+    color: #8e8e93;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="mindmap-title">
+  Metodología de Hall y Jenkins
+  <span>Ciclo de Políticas Públicas</span>
+</div>
+
+<div class="node root-node">
+  <div class="node-header" onclick="toggle(this)">
+    <div class="node-icon">H</div>
+    <div class="node-label">Metodología Hall & Jenkins</div>
+    <svg class="node-chevron rotated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </div>
+  <div class="node-children open">
+
+    <div class="node stage-1">
+      <div class="node-header" onclick="toggle(this)">
+        <div class="node-icon">1</div>
+        <div class="node-label">Fijación de la Agenda</div>
+        <svg class="node-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="node-children">
+        <div class="child-node"><strong>Identificación del problema:</strong> Reconocimiento de una necesidad, carencia o insatisfacción colectiva.</div>
+        <div class="child-node"><strong>Visibilización:</strong> Medios de comunicación, lobbying, afectados y difusión de información.</div>
+        <div class="child-node"><strong>Inclusión en agenda:</strong> El problema pasa a ser considerado por los decisores públicos.</div>
+        <div class="child-node"><strong>Ventanas de oportunidad:</strong> Momentos donde problema, solución y política convergen.</div>
+      </div>
+    </div>
+
+    <div class="node stage-2">
+      <div class="node-header" onclick="toggle(this)">
+        <div class="node-icon">2</div>
+        <div class="node-label">Formulación de la Política</div>
+        <svg class="node-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="node-children">
+        <div class="child-node"><strong>Definición de objetivos:</strong> Metas claras y alcanzables para resolver el problema.</div>
+        <div class="child-node"><strong>Generación de alternativas:</strong> Diseño de diferentes opciones de solución.</div>
+        <div class="child-node"><strong>Análisis de consecuencias:</strong> Evaluación de costos, beneficios y probabilidades.</div>
+        <div class="child-node"><strong>Selección de alternativa:</strong> Elección de la opción más adecuada (eficiencia / eficacia).</div>
+      </div>
+    </div>
+
+    <div class="node stage-3">
+      <div class="node-header" onclick="toggle(this)">
+        <div class="node-icon">3</div>
+        <div class="node-label">Toma de Decisiones</div>
+        <svg class="node-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="node-children">
+        <div class="child-node"><strong>Legitimación:</strong> Aprobación formal por parte de los órganos competentes.</div>
+        <div class="child-node"><strong>Promulgación:</strong> Emisión de leyes, decretos o reglamentos.</div>
+        <div class="child-node"><strong>Negociación política:</strong> Acuerdos entre actores, partidos e intereses.</div>
+        <div class="child-node"><strong>Viabilidad:</strong> Análisis de factibilidad política, económica y administrativa.</div>
+      </div>
+    </div>
+
+    <div class="node stage-4">
+      <div class="node-header" onclick="toggle(this)">
+        <div class="node-icon">4</div>
+        <div class="node-label">Implementación</div>
+        <svg class="node-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="node-children">
+        <div class="child-node"><strong>Top-down:</strong> Ejecución directa por unidades administrativas según lo planificado.</div>
+        <div class="child-node"><strong>Bottom-up:</strong> Énfasis en el punto de prestación del servicio y actores locales.</div>
+        <div class="child-node"><strong>Recursos:</strong> Asignación de presupuesto, personal e infraestructura.</div>
+        <div class="child-node"><strong>Red de política:</strong> Actores gubernamentales y stakeholders del sector.</div>
+      </div>
+    </div>
+
+    <div class="node stage-5">
+      <div class="node-header" onclick="toggle(this)">
+        <div class="node-icon">5</div>
+        <div class="node-label">Evaluación</div>
+        <svg class="node-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="node-children">
+        <div class="child-node"><strong>Ex-ante:</strong> Evaluación antes de la implementación (análisis predictivo).</div>
+        <div class="child-node"><strong>Seguimiento:</strong> Monitoreo durante la ejecución (indicadores y sub-metas).</div>
+        <div class="child-node"><strong>Ex-post:</strong> Evaluación de resultados y efectos tras la implementación.</div>
+        <div class="child-node"><strong>Retroalimentación:</strong> Resultados alimentan una nueva definición del problema.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="hint">Toca cada etapa para expandir o colapsar sus detalles</div>
+
+<script>
+  function toggle(el) {
+    const children = el.nextElementSibling;
+    const chevron = el.querySelector('.node-chevron');
+    if (!children) return;
+    children.classList.toggle('open');
+    chevron.classList.toggle('rotated');
+  }
+</script>
+
+</body>
+</html>
